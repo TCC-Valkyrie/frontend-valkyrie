@@ -32,6 +32,8 @@ export class AppComponent implements OnInit, OnDestroy {
 
   occurrenceCount = 0;
 
+  quantidadeCamera: WritableSignal<number> = signal(0);
+
   currentTime = '';
 
   selectedFile: File | null = null;
@@ -51,6 +53,8 @@ export class AppComponent implements OnInit, OnDestroy {
   accuracy = 0;
 
   errorMessage = '';
+
+  mediaTempoProcessamento: WritableSignal<string> = signal('0m0s');
 
   isImage: WritableSignal<boolean> = signal(false);
   typeImage: WritableSignal<string> = signal("")
@@ -86,6 +90,8 @@ export class AppComponent implements OnInit, OnDestroy {
   private carregarDados(): void {
     this.carregarOcorrencias();
     this.carregarGrafico();
+    this.carregarQuantidadeCameras();
+    this.carregarMediaTempoProcessamento();
   }
 
   private carregarOcorrencias(): void {
@@ -96,6 +102,31 @@ export class AppComponent implements OnInit, OnDestroy {
 
       error: (error) => {
         console.error('Erro ao carregar ocorrências:', error);
+      },
+    });
+  }
+
+  private carregarQuantidadeCameras(): void {
+    this.CrimesService.quantidadeCameras().subscribe({
+      next: (quantidade: number) => {
+        this.quantidadeCamera.set(quantidade);
+      },
+
+      error: (error) => {
+        console.error('Erro ao carregar qtd cameras:', error);
+      },
+    });
+  }
+
+  private carregarMediaTempoProcessamento(): void {
+    this.CrimesService.mediaTempoProcessamento().subscribe({
+      next: (media: string) => {
+        console.log("media: " + media)
+        this.mediaTempoProcessamento.set(media);
+      },
+
+      error: (error) => {
+        console.error('Erro ao carregar media processamento:', error);
       },
     });
   }

@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'http://13.217.222.138:8080/file',
+  apiUrl: 'http://32.202.118.44:8080/file',
 };

@@ -38,4 +38,14 @@ export class CrimesService {
   listarTodosCrimes(): Observable<ResultadoCrime[]> {
     return this.http.get<ResultadoCrime[]>(this.apiUrl);
   }
+
+  quantidadeCameras(): Observable<number> {
+    return this.http.get<number>(this.apiUrl.replace("/file","") + "/camera/quantidade")
+  }
+
+  mediaTempoProcessamento(): Observable<string> {
+    return this.http.get(`${this.apiUrl}/media-tempo-processamento`, {
+      responseType: 'text'
+    });  
+  }
 }
