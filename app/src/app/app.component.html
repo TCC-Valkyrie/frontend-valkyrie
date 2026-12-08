@@ -49,7 +49,7 @@
           <rect x="1" y="5" width="15" height="14" rx="2" />
         </svg>
 
-        <span> Envio de vídeo </span>
+        <span> Envio de imagem/vídeo </span>
       </div>
 
       <!-- DROPZONE -->
@@ -79,7 +79,7 @@
         </div>
 
         <strong>
-          {{ selectedFile ? getFileName() : 'Clique para enviar um vídeo' }}
+          {{ selectedFile ? getFileName() : 'Clique para enviar uma imagem/vídeo' }}
         </strong>
 
         <span>
@@ -187,7 +187,7 @@
           </div>
 
           <p>
-            {{ errorMessage || 'Não foi possível processar este vídeo.' }}
+            {{ errorMessage || 'Não foi possível processar esta imagem ou vídeo.' }}
           </p>
         </div>
 
@@ -266,7 +266,7 @@
           </div>
 
           <p>
-            Envie um vídeo e clique em "Analisar" para enviar um quadro ao servidor e ver o
+            Envie uma imagem ou vídeo e clique em "Analisar" para enviar um quadro ao servidor e ver o
             resultado.
           </p>
         </div>
