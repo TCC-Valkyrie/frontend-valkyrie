@@ -30,7 +30,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   cameraCount = 128;
 
-  occurrenceCount = 0;
+  occurrenceCount: WritableSignal<number> = signal(0);
 
   quantidadeCamera: WritableSignal<number> = signal(0);
 
@@ -97,7 +97,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private carregarOcorrencias(): void {
     this.CrimesService.listarTodosCrimes().subscribe({
       next: (crimes: ResultadoCrime[]) => {
-        this.occurrenceCount = crimes.length;
+        this.occurrenceCount.set(crimes.length);
       },
 
       error: (error) => {
